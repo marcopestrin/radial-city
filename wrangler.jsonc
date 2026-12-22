@@ -1,0 +1,12 @@
+// Pubblicazione su Cloudflare Workers come sito statico: costruisce l'app e carica dist/ (compreso dist/_headers).
+// Senza questo file Cloudflare prova a configurare da solo il progetto e aggiunge un plugin che il build non compila.
+{
+  "name": "radial-city",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}
