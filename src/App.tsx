@@ -25,7 +25,7 @@ const DEFAULT_LAYERS: LayerVisibility = {
   heightLabels: false,
   residentLabels: false,
   jobLabels: false,
-  busLines: true,
+  busLines: false,
   activityOutlines: true,
 };
 const STORAGE_KEY = 'citta-radiale-mappa';
