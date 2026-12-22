@@ -19,6 +19,7 @@ interface SidebarProps {
   onHoverArea: (area: AreaHighlight) => void;
   onHoverPlace: (placeId: number | null) => void;
   onSelectPlace: (placeId: number) => void;
+  onOpenStats: () => void;
 }
 
 /**
@@ -51,6 +52,9 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(props, re
 
       {/* il contenuto resta montato anche a legenda chiusa: ricerca e gruppi aperti non si perdono */}
       <div className="sidebar-body" id="sidebar-body" hidden={!open}>
+        <button type="button" className="stats-open-button" onClick={props.onOpenStats}>
+          Statistiche della città
+        </button>
         <LayerPanel layers={layers} onToggle={onToggleLayer} scale={scale} minZoom={data.world.minZoom} />
         <BusPanel
           visible={layers.busLines}

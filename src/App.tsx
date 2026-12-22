@@ -11,6 +11,7 @@ import type { Selection } from './components/layers/HighlightLayer';
 import Tooltip from './components/Tooltip';
 import ZoomControls from './components/ZoomControls';
 import ScaleBar from './components/ScaleBar';
+import StatsPanel from './components/StatsPanel';
 
 /** Livelli accesi all'apertura (poi si ricordano le scelte dell'utente). */
 const DEFAULT_LAYERS: LayerVisibility = {
@@ -59,6 +60,9 @@ export default function App() {
   const [area, setArea] = useState<AreaHighlight>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [reveal, setReveal] = useState<RevealRequest | null>(null);
+  const [statsOpen, setStatsOpen] = useState(false);
+  const openStats = useCallback(() => setStatsOpen(true), []);
+  const closeStats = useCallback(() => setStatsOpen(false), []);
 
   const svgRef = useRef<SVGSVGElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
@@ -197,6 +201,7 @@ export default function App() {
         onHoverArea={setArea}
         onHoverPlace={setListHoverPlaceId}
         onSelectPlace={handleSelectFromList}
+        onOpenStats={openStats}
       />
       {tooltip && tooltipPlace && (
         <Tooltip
@@ -211,6 +216,7 @@ export default function App() {
       )}
       <ZoomControls onZoomIn={() => zoomAtCentre(1.6)} onZoomOut={() => zoomAtCentre(1 / 1.6)} onShowAll={fit} />
       <ScaleBar scale={view.scale} />
+      {statsOpen && <StatsPanel onClose={closeStats} onHoverArea={setArea} />}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import type { AreaHighlight, LayerVisibility, MapData } from '../types';
 import type { ViewportState } from '../hooks/useViewport';
-import SatelliteLayer from './layers/SatelliteLayer';
+import SatelliteLayer, { useFullTiles } from './layers/SatelliteLayer';
 import QuarterTintLayer from './layers/QuarterTintLayer';
 import LotOutlineLayer from './layers/LotOutlineLayer';
 import QuarterNameLayer from './layers/QuarterNameLayer';
@@ -55,6 +55,7 @@ export default function MapView(props: MapViewProps) {
   const { svgRef, data, view, dragging, layers, hiddenBusLines, area, listHoverPlaceId, selection } = props;
   const { world } = data;
   const pointerDown = useRef<{ x: number; y: number; target: EventTarget | null } | null>(null);
+  const fullTiles = useFullTiles(world, view);
 
   const transform = `translate(${view.tx} ${view.ty}) scale(${view.scale}) translate(${-world.x} ${-world.y})`;
 
@@ -114,7 +115,7 @@ export default function MapView(props: MapViewProps) {
       onPointerUp={handlePointerUp}
     >
       <g transform={transform}>
-        {layers.satellite && <SatelliteLayer tiles={world.tiles} />}
+        {layers.satellite && <SatelliteLayer tiles={world.tiles} full={fullTiles} />}
         {layers.quarterTint && <QuarterTintLayer quarters={data.quarters} />}
         {layers.lotOutlines && <LotOutlineLayer lots={data.lots} />}
         {layers.quarterNames && <QuarterNameLayer quarters={data.quarters} />}

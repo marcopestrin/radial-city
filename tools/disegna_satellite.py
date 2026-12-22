@@ -1083,3 +1083,7 @@ for t, img in tiles:
         shutil.copy2(ORIG + os.path.basename(t['file']), USCITA + t['file'])
 print('disegnati:', counts, '· immagini modificate:', len(touched), 'su', len(tiles))
 print('villette disegnate per lotto:', built_houses)
+
+if USCITA == 'public/':
+    import anteprime_satellite
+    anteprime_satellite.main()

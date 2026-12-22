@@ -36,7 +36,7 @@ const USE_CATEGORY: Record<CensusUse, CategoryId | null> = {
   impianto: 'ind',
 };
 const USE_ORDER: CensusUse[] = ['residenziale', 'misto', 'ufficio', 'negozio', 'fabbrica', 'servizio pubblico', 'ricettivo', 'parcheggio', 'deposito', 'agricolo', 'ferroviario', 'impianto'];
-const USE_LABEL: Record<CensusUse, string> = {
+export const USE_LABEL: Record<CensusUse, string> = {
   residenziale: 'Residenziale',
   misto: 'Misto (case e negozi)',
   ufficio: 'Uffici',

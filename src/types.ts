@@ -277,6 +277,102 @@ export interface Census {
   spazi_aperti: CensusOpenSpace[];
 }
 
+/** Le statistiche della città, già calcolate da tools/statistiche.py (data/statistiche.json). */
+export interface CityStats {
+  panoramica: {
+    abitanti: number;
+    abitanti_in_villette: number;
+    abitanti_in_palazzi: number;
+    alloggi: number;
+    abitanti_per_alloggio: number;
+    superficie_mappa_km2: number;
+    superficie_lotti_km2: number;
+    densita_ab_km2: number;
+    quartieri: number;
+    quartieri_campagna: number;
+    lotti: number;
+    lotti_abitati: number;
+    edifici: number;
+    villette: number;
+    spazi_aperti: number;
+    superficie_lorda_m2: number;
+    superficie_lorda_per_abitante_m2: number;
+    impronta_m2: number;
+    indice_copertura: number;
+    indice_utilizzazione: number;
+    posti_di_lavoro: number;
+    posti_liberi: number;
+    posti_ogni_100_ab: number;
+    imprese: number;
+    rami: number;
+    addetti_per_impresa_mediana: number;
+    addetti_per_impresa_media: number;
+    esercizi_commerciali: number;
+    esercizi_ogni_1000_ab: number;
+    superficie_negozi_m2: number;
+    verde_pubblico_m2: number;
+    verde_per_abitante_m2: number;
+    linee_autobus: number;
+    fermate: number;
+  };
+  settori: { nome: string; addetti: number; imprese: number; quota: number }[];
+  rami: { nome: string; addetti: number; imprese: number }[];
+  dimensioni_imprese: { classe: string; imprese: number; addetti: number }[];
+  maggiori_imprese: { nome: string; ramo: string | null; dipendenti: number; edificio: string; quartiere: string }[];
+  edifici_piu_addetti: { nome: string; quartiere: string; posti_di_lavoro: number; imprese: number }[];
+  commercio: {
+    gruppi: { nome: string; esercizi: number; addetti: number; ogni_10000_ab: number }[];
+    rami: { nome: string; esercizi: number }[];
+    tipi_diversi: number;
+  };
+  quartieri: QuarterStats[];
+  quartieri_dormitorio: string[];
+  servizi: { nome: string; numero: number; ogni_10000_ab: number }[];
+  accessibilita: { servizio: string; punti: number; mediana_m: number; p90_m: number; entro_400: number; entro_800: number; entro_1500: number }[];
+  edilizia: {
+    fasce_piani: { fascia: string; edifici: number; villette: number; superficie_lorda_m2: number }[];
+    piu_alti: { nome: string; quartiere: string; piani: number; altezza_m: number }[];
+    usi: { uso: CensusUse | 'villette'; edifici: number; superficie_lorda_m2: number; posti_di_lavoro: number; attivita: number }[];
+  };
+  spazi_aperti: { tipo: string; numero: number; superficie_m2: number; posti_di_lavoro: number }[];
+  mobilita: {
+    linee: { sigla: string; nome: string; colore: string; km: number; fermate: number; circolare: boolean }[];
+    fermate: number;
+    km_linee: number;
+    residenti_entro_400_fermata: number;
+    addetti_entro_400_fermata: number;
+    distanza_mediana_dal_lavoro_m: number;
+    residenti_oltre_3km_dal_lavoro: number;
+    tasso_occupati: number;
+    occupati_residenti: number;
+    pendolari_in_entrata: number;
+  };
+}
+
+export interface QuarterStats {
+  nome: string;
+  campagna: boolean;
+  colore: string;
+  superficie_ha: number;
+  lotti: number;
+  abitanti: number;
+  alloggi: number;
+  densita_ab_km2: number;
+  edifici: number;
+  villette: number;
+  superficie_lorda_m2: number;
+  posti_di_lavoro: number;
+  posti_liberi: number;
+  imprese: number;
+  esercizi_commerciali: number;
+  lavoro_ogni_100_ab: number | null;
+  verde_m2: number;
+  farmacia_m: number | null;
+  fermata_m: number | null;
+  alimentari_m: number | null;
+  scuola_m: number | null;
+}
+
 /** Tutto quello che serve all'app, più alcune tabelle di ricerca costruite una volta sola. */
 export interface MapData {
   /** Censimento di tutti gli edifici della mappa (villette escluse); null se data/censimento.json manca. */

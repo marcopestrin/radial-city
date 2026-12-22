@@ -1,0 +1,15 @@
+# Cache per Cloudflare Pages (Vite copia questo file in dist/).
+
+# JavaScript e CSS hanno l'impronta del contenuto nel nome: non cambiano mai, si tengono un anno.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Il satellite e le anteprime cambiano di rado: un giorno senza chiedere, poi per una settimana si mostra subito la copia
+# in cache e intanto si controlla se ce n'è una nuova.
+/tiles/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# I dati devono andare d'accordo con il codice appena pubblicato: si ricontrollano a ogni visita, ma se non sono
+# cambiati il server risponde solo "non modificato" e il browser usa la sua copia.
+/data/*
+  Cache-Control: public, no-cache
